@@ -75,19 +75,19 @@ function drawRake(context: CanvasRenderingContext2D, action: GardenAction): void
   }
   context.restore();
 
-  const shade = 193 - 12 * action.strength;
+  const shade = 175 - 10 * action.strength;
   for (let tooth = 0; tooth < action.teeth; tooth++) {
     const offset = (tooth - (action.teeth - 1) / 2) * action.spacing * 2;
     context.lineWidth = 2;
     context.lineCap = 'round';
     context.lineJoin = 'round';
-    context.strokeStyle = `rgba(${shade}, ${shade}, ${shade}, 0.32)`;
+    context.strokeStyle = `rgba(${shade}, ${shade}, ${shade}, 0.42)`;
     makeRakeToothPath(action, context, offset);
     context.stroke();
     context.save();
     context.translate(2, 2);
-    context.strokeStyle = '#e4e4e4';
-    context.globalAlpha = 0.42;
+    context.strokeStyle = '#fff8e9';
+    context.globalAlpha = 0.55;
     makeRakeToothPath(action, context, offset);
     context.stroke();
     context.restore();
